@@ -35,7 +35,7 @@
       --surface: #ffffff;
       --text: #1f2b22;
       --muted: #56695c;
-      --accent: #3b6e4c;       /* Savannah foliage green */
+      --accent: #3b6e4c;
       --accent-soft: #ecf4ee;
       --border: #d4e3d8;
       --shadow: 0 8px 28px rgba(31, 43, 34, 0.08);
@@ -79,7 +79,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Reading Progress Bar */
     #progress-bar {
       position: fixed;
       top: 0;
@@ -105,7 +104,6 @@
       box-shadow: var(--shadow);
     }
 
-    /* Hero Cover Image */
     .hero-image-wrap {
       position: relative;
       width: 100%;
@@ -136,7 +134,6 @@
       margin-bottom: 14px;
     }
 
-    /* Author Bar */
     .author-bar {
       display: inline-flex;
       align-items: center;
@@ -181,7 +178,6 @@
       color: var(--text);
     }
 
-    /* Body Content */
     .essay-body {
       padding: 24px 26px 36px;
     }
@@ -191,7 +187,6 @@
       font-size: 1.02rem;
     }
 
-    /* Quranic Verse Highlight Box */
     .quran-box {
       background: var(--accent-soft);
       border-right: 5px solid var(--accent);
@@ -225,7 +220,6 @@
       color: var(--muted);
     }
 
-    /* Section Headings */
     .section-card {
       padding: 20px 0;
       border-bottom: 1px dashed var(--border);
@@ -313,7 +307,36 @@
       margin-bottom: 6px;
     }
 
-    /* Share Buttons */
+    /* External Video Reference */
+    .video-ref {
+      margin-top: 20px;
+      padding: 18px 20px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--accent);
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .video-cta {
+      width: 100%;
+      max-width: 360px;
+      justify-content: center;
+      padding: 12px 22px 15px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      border-radius: 12px;
+      box-shadow: var(--pill-shadow);
+    }
+
+    .video-ref-note {
+      margin-top: 8px;
+      margin-bottom: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
     .share-section {
       padding: 20px 26px 28px;
       background: var(--accent-soft);
@@ -373,6 +396,7 @@
       .author-name { font-size: 1.12rem; }
       .essay-body { padding: 18px 18px 28px; }
       .share-section { padding: 18px 16px 24px; }
+      .video-cta { font-size: 1.08rem; }
     }
   </style>
 </head>
@@ -382,7 +406,6 @@
 
   <div class="container">
     <article>
-      <!-- 1. Animal Pic -->
       <div class="hero-image-wrap">
         <img
           src="Giraffe.jpg"
@@ -390,7 +413,6 @@
         />
       </div>
 
-      <!-- 2. Title & Author Profile -->
       <header class="hero-content">
         <h1>زرافے کی تخلیق: قدرت کا شاہکار</h1>
 
@@ -409,7 +431,6 @@
         </div>
       </header>
 
-      <!-- 3. Essay Material -->
       <main class="essay-body">
         <div class="quran-box">
           <span class="arabic-verse">﴿وَمَا مِن دَابَّةٍ فِي الْأَرْضِ وَلَا طَائِرٍ يَطِيرُ بِجَنَاحَيْهِ إِلَّا أُمَمٌ أَمْثَالُكُم﴾</span>
@@ -509,9 +530,19 @@
           <span class="arabic">سُبْحَانَ اللّٰهِ!</span>
           <p style="margin-bottom: 0;">پاک ہے وہ ذات جس نے ہر چیز کو حکمت اور کمال کے ساتھ پیدا فرمایا۔</p>
         </div>
+
+        <!-- Referenced External Facebook Video -->
+        <aside class="video-ref" aria-label="حوالہ ویڈیو">
+          <a
+            class="btn btn-fb video-cta"
+            href="https://www.facebook.com/share/r/1JZQYn3usf/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >فیس بک پر دیکھیں</a>
+          <p class="video-ref-note">اضافی ریل (بیرونی لنک)</p>
+        </aside>
       </main>
 
-      <!-- Share Controls -->
       <section class="share-section">
         <div class="share-title">اگر یہ تحریر پسند آئی تو دوسروں کے ساتھ ضرور شیئر کریں:</div>
         <div class="share-buttons">
@@ -523,12 +554,11 @@
     </article>
 
     <footer>
-      © <span id="year"></span>عاطف ارزاف چوہدری 
+      © <span id="year"></span>عاطف ارزاف چوہدری
     </footer>
   </div>
 
   <script>
-    // Reading progress bar
     window.addEventListener("scroll", () => {
       const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
       const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
@@ -536,13 +566,11 @@
       document.getElementById("progress-bar").style.width = percent + "%";
     });
 
-    // Dynamic share links
     const pageUrl = encodeURIComponent(window.location.href);
     const pageTitle = encodeURIComponent(document.title);
     document.getElementById("wa-share").href = `https://wa.me/?text=${pageTitle}%0A${pageUrl}`;
     document.getElementById("fb-share").href = `https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`;
 
-    // Copy link button
     document.getElementById("copy-link").addEventListener("click", async function () {
       try {
         await navigator.clipboard.writeText(window.location.href);
@@ -553,7 +581,6 @@
       }
     });
 
-    // Current year
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
